@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapaseka Raboko — IT Professional & Educator</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #5DCAA5;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --text: #0D1B2A;
+    --text-muted: #5F5E5A;
+    --surface: #F8F9F6;
+    --white: #FFFFFF;
+    --border: rgba(13,27,42,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(248,249,246,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: var(--navy);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--text-muted); text-decoration: none;
+    letter-spacing: 0.04em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 80px 6rem 4rem;
+    gap: 4rem;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    opacity: 0.6;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: var(--amber-light);
+    opacity: 0.5;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--teal-light);
+    color: var(--teal);
+    font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .hero-name .accent { color: var(--teal); }
+  .hero-subtitle {
+    font-size: 1.1rem; font-weight: 300;
+    color: var(--text-muted);
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy);
+    color: var(--white);
+    padding: 14px 28px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--teal); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    padding: 13px 28px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; display: inline-block;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); transform: translateY(-2px); }
+
+  .hero-visual { position: relative; z-index: 2; display: flex; justify-content: center; }
+  .hero-card {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 340px;
+    box-shadow: 0 40px 80px rgba(13,27,42,0.2);
+  }
+  .hero-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal-mid), var(--teal));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: white;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.02em;
+  }
+  .hero-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .hero-card .role { font-size: 0.85rem; color: var(--teal-mid); margin-bottom: 1.5rem; }
+  .stat-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+  .stat { flex: 1; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800; color: var(--teal-mid);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 0.72rem; padding: 5px 12px;
+    border-radius: 100px; border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 6rem; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 800; letter-spacing: -0.02em;
+    color: var(--navy); margin-bottom: 1rem;
+  }
+  .section-intro {
+    font-size: 1rem; color: var(--text-muted);
+    max-width: 560px; line-height: 1.8;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .about-bio p { color: var(--text-muted); line-height: 1.9; margin-bottom: 1rem; }
+  .about-bio p:last-child { margin-bottom: 0; }
+  .cert-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px; padding: 2rem;
+  }
+  .cert-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1.5rem;
+  }
+  .cert-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .cert-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .cert-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .cert-icon.teal { background: var(--teal-light); }
+  .cert-icon.amber { background: var(--amber-light); }
+  .cert-name { font-size: 0.9rem; font-weight: 500; color: var(--navy); margin-bottom: 2px; }
+  .cert-issuer { font-size: 0.78rem; color: var(--text-muted); }
+  .cert-badge {
+    margin-left: auto; flex-shrink: 0;
+    font-size: 0.68rem; font-weight: 500;
+    background: var(--teal-light); color: var(--teal);
+    padding: 3px 10px; border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 8px; bottom: 0;
+    width: 2px; background: var(--teal-light);
+  }
+  .timeline-item { position: relative; margin-bottom: 3rem; }
+  .timeline-item:last-child { margin-bottom: 0; }
+  .timeline-dot {
+    position: absolute; left: -2rem;
+    transform: translateX(-5px);
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--teal); top: 6px;
+    box-shadow: 0 0 0 4px var(--teal-light);
+  }
+  .timeline-dot.current { background: var(--navy); box-shadow: 0 0 0 4px rgba(13,27,42,0.1); }
+  .t-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+  .t-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.15rem; font-weight: 700; color: var(--navy);
+  }
+  .t-period {
+    font-size: 0.78rem; font-weight: 500;
+    background: var(--surface);
+    color: var(--text-muted);
+    padding: 4px 12px; border-radius: 100px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  .t-org { font-size: 0.88rem; color: var(--teal); font-weight: 500; margin-bottom: 1rem; }
+  .t-list { list-style: none; }
+  .t-list li {
+    font-size: 0.9rem; color: var(--text-muted);
+    padding: 0.3rem 0 0.3rem 1.2rem;
+    position: relative; line-height: 1.6;
+  }
+  .t-list li::before {
+    content: '';
+    position: absolute; left: 0; top: 0.65rem;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: var(--teal);
+  }
+
+  /* SKILLS */
+  #skills { background: var(--navy); color: var(--white); }
+  #skills .section-title { color: var(--white); }
+  #skills .section-intro { color: rgba(255,255,255,0.5); }
+  #skills .section-label { color: var(--teal-mid); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px; padding: 1.75rem;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .skill-card:hover { background: rgba(255,255,255,0.08); border-color: var(--teal-mid); }
+  .skill-card-icon {
+    font-size: 1.8rem; margin-bottom: 1rem;
+  }
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem; font-weight: 700; color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+  .skill-card p { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+  /* EDUCATION */
+  #education { background: var(--surface); }
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 2.5rem;
+    display: flex; gap: 2rem; align-items: flex-start;
+    max-width: 700px;
+  }
+  .edu-badge {
+    width: 64px; height: 64px; flex-shrink: 0;
+    background: var(--navy); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; color: white;
+  }
+  .edu-body h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem; font-weight: 700; color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+  .edu-school { font-size: 0.9rem; color: var(--teal); font-weight: 500; margin-bottom: 0.5rem; }
+  .edu-meta { font-size: 0.85rem; color: var(--text-muted); }
+  .edu-score {
+    display: inline-block; margin-top: 1rem;
+    background: var(--teal-light); color: var(--teal);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 5px 14px; border-radius: 100px;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--white); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
+  .contact-row {
+    display: flex; gap: 1rem; align-items: center;
+    padding: 1.1rem 1.25rem;
+    background: var(--surface); border-radius: 12px;
+    border: 1px solid var(--border);
+    text-decoration: none; color: inherit;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .contact-row:hover { border-color: var(--teal); transform: translateX(4px); }
+  .contact-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: var(--teal-light);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .contact-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .contact-value { font-size: 0.9rem; font-weight: 500; color: var(--navy); }
+  .contact-cta {
+    background: var(--teal-light);
+    border-radius: 20px; padding: 2.5rem;
+  }
+  .contact-cta h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.3rem; font-weight: 800; color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+  .contact-cta p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 1.5rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 2rem;
+    font-size: 0.8rem;
+  }
+  footer span { color: var(--teal-mid); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-text { animation: fadeUp 0.7s ease both; }
+  .hero-visual { animation: fadeUp 0.7s 0.2s ease both; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 100px 2rem 4rem; text-align: center; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 2rem; }
+    .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    nav { padding: 0 1.5rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">M<span>.</span>Raboko</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-tag">Available for new opportunities</div>
+    <h1 class="hero-name">Mapaseka<br><span class="accent">Raboko</span></h1>
+    <p class="hero-subtitle">IT professional, educator, and systems specialist with 10+ years bridging technology and people across Lesotho and South Africa.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-outline">View experience</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <div class="hero-avatar">MR</div>
+      <h3>Mapaseka Raboko</h3>
+      <p class="role">IT Technician & ICT Educator</p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-num">10+</div>
+          <div class="stat-label">Years experience</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Roles held</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+      </div>
+      <div class="skill-pills">
+        <span class="pill">Networking</span>
+        <span class="pill">IT Support</span>
+        <span class="pill">Power BI</span>
+        <span class="pill">Education</span>
+        <span class="pill">Cybersecurity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">About me</div>
+  <div class="about-grid">
+    <div>
+      <h2 class="section-title">Dynamic IT professional rooted in education & tech</h2>
+      <div class="about-bio">
+        <p>I'm Mapaseka Raboko, an IT Technician and ICT educator based in Lesotho with a decade of hands-on experience spanning helpdesk support, network administration, cybersecurity, and classroom instruction.</p>
+        <p>Currently teaching at Khethisa High School in Leribe Pitseng, I equip students with practical digital skills — from Microsoft Office and programming fundamentals to networking and digital citizenship. I take pride in making technology accessible and meaningful to those who are just beginning their journey.</p>
+        <p>Before moving into education, I built a strong foundation in corporate IT support at Exact Finance in South Africa, managing infrastructure, LAN/WAN systems, and cybersecurity measures. I began my career at BAM Consultancy in Maseru, where I developed core technical problem-solving skills under supervision.</p>
+      </div>
+    </div>
+    <div class="cert-box">
+      <h4>Credentials & Certifications</h4>
+      <div class="cert-item">
+        <div class="cert-icon teal">🎓</div>
+        <div>
+          <div class="cert-name">Diploma: Computer Systems Engineering</div>
+          <div class="cert-issuer">Lerotholi Polytechnic, Maseru · 2015</div>
+        </div>
+        <div class="cert-badge">75% Avg</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-icon amber">📊</div>
+        <div>
+          <div class="cert-name">Harnessing the Power of Data with Power BI</div>
+          <div class="cert-issuer">Microsoft · Recent</div>
+        </div>
+        <div class="cert-badge">Certified</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work history</div>
+  <h2 class="section-title">Career experience</h2>
+  <p class="section-intro">A decade of delivering IT solutions and education across Lesotho and South Africa.</p>
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot current"></div>
+      <div class="t-header">
+        <div class="t-title">ICT Teacher</div>
+        <div class="t-period">Aug 2018 — Present</div>
+      </div>
+      <div class="t-org">Khethisa High School · Leribe Pitseng, Lesotho</div>
+      <ul class="t-list">
+        <li>Plan, prepare, and deliver engaging ICT lessons aligned with the national curriculum</li>
+        <li>Teach practical skills in computer literacy, Microsoft Office, programming, networking, and digital communication</li>
+        <li>Manage and maintain the school's IT systems — hardware, software, and networks</li>
+        <li>Provide technical support to staff and students, troubleshooting issues promptly</li>
+        <li>Ensure data security, backups, and compliance with IT policies</li>
+        <li>Install, configure, and update software applications and operating systems</li>
+        <li>Foster problem-solving, critical thinking, and digital citizenship in students</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="t-header">
+        <div class="t-title">IT Support Specialist</div>
+        <div class="t-period">Jan 2016 — Jul 2018</div>
+      </div>
+      <div class="t-org">Exact Finance · Bloemfontein, South Africa</div>
+      <ul class="t-list">
+        <li>Installed, configured, and maintained computer hardware, servers, and operating systems</li>
+        <li>Monitored and managed LAN, WAN, and internet connectivity across the organisation</li>
+        <li>Provided first-line support to staff, troubleshooting hardware and software issues</li>
+        <li>Trained employees on effective use of IT systems and applications</li>
+        <li>Implemented and monitored cybersecurity measures including firewalls, antivirus, and access controls</li>
+        <li>Recommended and implemented strategic hardware and software upgrades</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="t-header">
+        <div class="t-title">IT Support (Entry Level)</div>
+        <div class="t-period">Jun 2015 — Jan 2016</div>
+      </div>
+      <div class="t-org">BAM Consultancy · Maseru, Lesotho</div>
+      <ul class="t-list">
+        <li>Responded to user inquiries and provided first-line support for hardware, software, and network issues</li>
+        <li>Troubleshot and resolved problems with desktops, laptops, printers, and mobile devices</li>
+        <li>Assisted with installation, configuration, and updates of operating systems and applications</li>
+        <li>Supported routine maintenance of IT systems and networks under supervision</li>
+        <li>Monitored system performance and escalated issues to senior IT staff when necessary</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Core competencies</div>
+  <h2 class="section-title">Skills & expertise</h2>
+  <p class="section-intro">A broad technical toolkit combined with strong interpersonal and pedagogical skills.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-icon">🖥️</div>
+      <h3>Hardware & Software</h3>
+      <p>Advanced troubleshooting, repair, and maintenance of desktops, laptops, printers, and peripherals.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🌐</div>
+      <h3>Networking</h3>
+      <p>Installation, configuration, and management of LAN/WAN, routers, switches, and Wi-Fi systems.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🔐</div>
+      <h3>Cybersecurity</h3>
+      <p>Implementing firewalls, antivirus, access controls, data security, and compliance with IT policies.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">📊</div>
+      <h3>Data & Power BI</h3>
+      <p>Harnessing the power of data with Microsoft Power BI for business intelligence and reporting — Microsoft certified.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">⚙️</div>
+      <h3>System Administration</h3>
+      <p>User account management, permissions, Active Directory, and OS installation and configuration.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🎓</div>
+      <h3>ICT Education</h3>
+      <p>Curriculum planning, lesson delivery, and practical digital skills instruction for secondary school students.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">🤝</div>
+      <h3>Communication & Teamwork</h3>
+      <p>Clear professional interaction with technical and non-technical staff; collaborative with IT teams and departments.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-icon">⏱️</div>
+      <h3>Time Management</h3>
+      <p>Prioritising tasks and managing multiple support requests efficiently in high-demand environments.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Education</div>
+  <h2 class="section-title">Academic background</h2>
+  <p class="section-intro">Formal training in computer engineering from Lesotho's leading technical institution.</p>
+  <div class="edu-card">
+    <div class="edu-badge">🎓</div>
+    <div class="edu-body">
+      <h3>Diploma in Computer Systems Engineering</h3>
+      <div class="edu-school">Lerotholi Polytechnic · Maseru, Lesotho</div>
+      <div class="edu-meta">Completed: September 2015</div>
+      <div class="edu-score">75% Average — Distinction level</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <div class="contact-layout">
+    <div>
+      <h2 class="section-title">Let's connect</h2>
+      <p class="section-intro" style="margin-bottom: 2rem;">Whether you have an opportunity, a project, or simply want to connect — I'd love to hear from you.</p>
+      <div class="contact-info">
+        <a href="tel:+26657064597" class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+266 5706 4597</div>
+          </div>
+        </a>
+        <a href="mailto:mmapaseka.raboko@gmail.com" class="contact-row">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">mmapaseka.raboko@gmail.com</div>
+          </div>
+        </a>
+        <div class="contact-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Location</div>
+            <div class="contact-value">Mafeteng, Lesotho</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-cta">
+      <h3>Open to opportunities</h3>
+      <p>I'm currently exploring new roles in IT management, systems administration, technical training, or data analytics. With 10+ years of experience and a fresh Power BI certification, I bring both depth and adaptability to any team.</p>
+      <a href="mailto:mmapaseka.raboko@gmail.com" class="btn-primary">Send me an email</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Mapaseka Raboko</span> · IT Professional & Educator · Lesotho</p>
+</footer>
+
+</body>
+</html>
